@@ -1,15 +1,35 @@
+from collections import defaultdict
+
+
 def prettyPrint(array: list[str]):
     for i in array:
         print(i.strip())
 
+
+def findIds(ids: list[int], mostCommon: bool = True) -> list[int]:
+    count = defaultdict(int)
+    for id in ids:
+        count[id] += 1
+
+    countList = list(count.items())
+
+    sortedCount = sorted(countList, key=lambda x: x[1], reverse=mostCommon)
+
+    total = 1
+    for i in sortedCount[:3]:
+        total *= i[0]
+    return total
+
+
 def main() -> int:
     ## input
-    with open("test0.txt", "r") as f:
+    with open("input.txt", "r") as f:
         textIn = f.readlines()
 
-    prettyPrint(textIn)
-    
-    return 
+    ids = [int(x) for x in textIn]
 
-if __name__ == '__main__':
-    print(f'The answer is: {main()}')
+    return findIds(ids, mostCommon=True)
+
+
+if __name__ == "__main__":
+    print(f"The answer is: {main()}")
