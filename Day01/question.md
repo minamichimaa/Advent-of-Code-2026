@@ -48,7 +48,7 @@ In this list, the three most common IDs are `76`, `57`, and `43`. Surely, these 
 
 Analyze your list of IDs. *What do you get if you multiply together the three IDs which appear most often?*
 
----
+Your puzzle answer was `145344468`.
 
 ## --- Part Two ---
 
@@ -59,3 +59,5 @@ While they're loaded onto the train, you go to help the Elves looking for the re
 This time, you'll need to identify the *three least common* IDs in the list. In the example list above, the three least common IDs are `45`, `78`, and `55`; these multiply together to produce *`193050`*.
 
 Analyze your list of IDs again. *What do you get if you multiply together the three IDs which appear least often?*
+
+Your puzzle answer was `11290448`.

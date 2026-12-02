@@ -40,14 +40,21 @@ def getDay(day: int, year: int):
     url = f"https://adventofcode.com/{year}/day/{day}"
     resp = requests.get(url, cookies={"session": AOC_SESSION}, timeout=30)
     soup = BeautifulSoup(resp.text, "html.parser")
-    articles = soup.select("article.day-desc")
+    articles = soup.select("article.day-desc, article.day-desc + p")
+
+    articles = [
+        article
+        for article in articles
+        if article.name == "article"
+        or article.get_text().startswith("Your puzzle answer was")
+    ]
 
     if not articles:
         raise RuntimeError(f"Could not retrieve Day {day} questions")
 
     # write question
     with open(f"{directoryName}/question.md", "w", encoding="utf8") as f:
-        question = "\n\n---\n\n".join(
+        question = "\n\n".join(
             md(str(article), heading_style="ATX").strip() for article in articles
         )
         f.write(question)

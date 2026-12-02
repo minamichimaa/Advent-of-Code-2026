@@ -1,4 +1,5 @@
-from collections import defaultdict
+from math import prod
+from collections import Counter
 
 
 def prettyPrint(array: list[str]):
@@ -7,18 +8,13 @@ def prettyPrint(array: list[str]):
 
 
 def findIds(ids: list[int], mostCommon: bool = True) -> list[int]:
-    count = defaultdict(int)
-    for id in ids:
-        count[id] += 1
-
-    countList = list(count.items())
-
-    sortedCount = sorted(countList, key=lambda x: x[1], reverse=mostCommon)
-
-    total = 1
-    for i in sortedCount[:3]:
-        total *= i[0]
-    return total
+    counts = Counter(ids)
+    countList = (
+        Counter(ids).most_common()[:3]
+        if mostCommon
+        else Counter(ids).most_common()[-3:]
+    )
+    return prod([x[0] for x in countList])
 
 
 def main() -> int:
