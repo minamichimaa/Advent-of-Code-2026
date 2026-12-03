@@ -2,11 +2,6 @@ from math import prod
 from collections import Counter
 
 
-def prettyPrint(array: list[str]):
-    for i in array:
-        print(i.strip())
-
-
 def findIds(ids: list[int], mostCommon: bool = True) -> list[int]:
     counts = Counter(ids)
     countList = (
